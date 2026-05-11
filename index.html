@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ AuraFind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&family=Cinzel+Decorative:wght@700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="nebula"></div>
+  <div class="stars"></div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero">
+      <div class="orb"></div>
+      <h1>AuraFind</h1>
+      <p>သင့်ရဲ့ Aura color ကို ရှာဖွေပါ ✨<br>မေးခွန်း ၈ ခုဖြင့် ၁ မိနစ်အတွင်း သိနိုင်သည်</p>
+      <button class="btn btn-primary" id="startBtn">✨ &nbsp;စတင်ရှာဖွေမယ်</button>
+      <p class="hero-meta">💜 &nbsp;အကောင့်မလို &nbsp;•&nbsp; အခမဲ့ &nbsp;•&nbsp; ၁၀၀% fun</p>
+    </section>
+
+    <section id="aboutAura" class="about-section">
+      <div class="card result-card" style="background: var(--surface); border: 1px solid var(--border);">
+        <h2
+          style="font-family: 'Cinzel Decorative', serif; color: var(--accent1); margin-bottom: 1rem; text-align: center;">
+          What is an Aura?</h2>
+
+        <div class="info-block" style="background: transparent; padding: 0;">
+          <p style="margin-bottom: 1rem; line-height: 1.7;">
+            Aura ဆိုတာ လူတစ်ယောက်ချင်းစီရဲ့ ခန္ဓာကိုယ်ပတ်လည်မှာ ရှိနေတဲ့ <b>စွမ်းအင်စက်ကွင်း (Energy Field)</b>
+            တစ်ခုဖြစ်ပါတယ်။ ဒါဟာ သင့်ရဲ့ စိတ်နေစိတ်ထား၊ ကျန်းမာရေးနဲ့ စိတ်ခံစားမှုတွေကို ရောင်ပြန်ဟပ်နေတဲ့
+            အရောင်အလင်းတန်းတွေပဲ ဖြစ်ပါတယ်။
+          </p>
+
+          <h4 style="color: var(--accent2); margin: 1.5rem 0 0.8rem;">✨ Aura ကိုသိရင် ဘာတွေရနိုင်မလဲ?</h4>
+          <ul style="list-style: none; padding: 0;">
+            <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start;">
+              <span style="margin-right: 10px;">🛡️</span>
+              <span><b>ကိုယ့်ကိုယ်ကို ပိုသိလာမယ်:</b> သင့်ရဲ့ ပင်ကိုယ်စရိုက်နဲ့ အတွင်းစိတ်စွမ်းအားကို
+                ပိုမိုနားလည်လာစေပါတယ်။</span>
+            </li>
+            <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start;">
+              <span style="margin-right: 10px;">⚖️</span>
+              <span><b>စိတ်ပိုင်းဆိုင်ရာ ထိန်းညှိနိုင်မယ်:</b> သင့်မှာ ဘယ်လိုအားသာချက်/အားနည်းချက်ရှိလဲဆိုတာ သိရလို့
+                စိတ်ဖိစီးမှုတွေကို ပိုမိုထိန်းချုပ်လာနိုင်ပါတယ်။</span>
+            </li>
+            <li style="margin-bottom: 0.8rem; display: flex; align-items: flex-start;">
+              <span style="margin-right: 10px;">🚀</span>
+              <span><b>တိုးတက်မှုလမ်းစ:</b> သင့်ရဲ့ Aura color ကို ပိုမိုတောက်ပအောင် (Growth) ဘယ်လိုလုပ်ရမလဲဆိုတာ
+                သိရလို့ ဘဝအတွက် လမ်းညွှန်ချက်ကောင်းတွေ ရနိုင်ပါတယ်။</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quizSection" class="card hidden">
+      <div style="padding:1.75rem 1.75rem 0">
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span>မေးခွန်း <b id="qNum">1</b> / <b id="qTotal">8</b></span>
+            <span id="qPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+        </div>
+        <h2 id="questionText"></h2>
+      </div>
+      <div class="options" id="optionsContainer" style="padding:0 1.75rem"></div>
+      <div style="padding:0 1.75rem 1.75rem">
+        <button class="btn btn-primary" id="nextBtn" disabled style="width:100%;font-size:1rem">နောက်မေးခွန်း →</button>
+      </div>
+    </section>
+
+    <section id="resultsSection" class="hidden">
+      <div class="aura-orb-wrap">
+        <div class="aura-orb" id="auraOrb"></div>
+        <h2 class="primary-name" id="primaryName"></h2>
+        <div class="energy-badge" id="energyBadge"></div>
+      </div>
+
+      <div class="card result-card">
+        <div class="info-block block-purple">
+          <h4>⭐ အဓိပ္ပာယ်ဖွင့်ဆိုချက်</h4>
+          <p id="t-meaning"></p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem;">
+        <div class="card info-block block-green" style="margin:0">
+          <h4>✅ အားသာချက်များ</h4>
+          <ul id="t-pros" style="font-size: 0.85rem; padding-left: 1.2rem;"></ul>
+        </div>
+        <div class="card info-block block-red" style="margin:0">
+          <h4>⚠️ သတိပြုရန် (Cons)</h4>
+          <ul id="t-cons" style="font-size: 0.85rem; padding-left: 1.2rem;"></ul>
+        </div>
+      </div>
+
+      <div class="card result-card" style="margin-top:0.75rem">
+        <div class="info-block block-blue">
+          <h4>🚀 ပိုမိုတိုးတက်စေရန် (Growth Tips)</h4>
+          <p id="t-growth" style="font-size: 0.9rem; line-height: 1.6;"></p>
+        </div>
+      </div>
+
+      <div class="actions" style="margin-top: 1.5rem">
+        <button class="btn btn-primary" id="shareCardBtn" style="width: 100%">🎨 Card ဖန်တီးမယ်</button>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem;">
+          <button class="btn btn-ghost" id="restartBtn">🔄 ပြန်စမယ်</button>
+          <button class="btn btn-ghost" id="copyBtn">📋 Copy Text</button>
+        </div>
+      </div>
+
+      <div id="shareCardWrap" class="card hidden"
+        style="margin-top: 1.5rem; text-align: center; background: rgba(255,255,255,0.03);">
+        <h3 style="font-size: 1rem; margin-bottom: 1rem; color: var(--muted);">📸 Your Aura Card</h3>
+        <canvas id="shareCanvas"
+          style="width:100%; max-width:320px; border-radius:12px; display: block; margin: 0 auto; border: 1px solid var(--border);"></canvas>
+        <button class="btn btn-primary" id="downloadBtn" style="margin-top: 1.25rem; width: 100%;">⬇️ PNG
+          အဖြစ်သိမ်းမယ်</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
